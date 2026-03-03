@@ -459,7 +459,7 @@ export default function Home() {
           </div>
           <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
             <p className="text-sm text-white/70">Natural Series</p>
-            <p className="mt-2 text-sm text-white/75">Warm and soft-touch alternatives in the "Others" color group for non-standard programs.</p>
+              <p className="mt-2 text-sm text-white/75">Warm and soft-touch alternatives in the &quot;Others&quot; color group for non-standard programs.</p>
           </div>
         </div>
       </section>
