@@ -1,58 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Download, MapPin, Truck } from "lucide-react";
+import { ArrowRight, Download, FileText, MapPin, Package, Truck } from "lucide-react";
 
 export type Lang = "de" | "en" | "ru";
 
-type FilterKey = "color" | "texture" | "series" | "surfaceType" | "pattern" | "finish";
-
-type MaterialVariant = {
+type MaterialCard = {
   id: string;
+  name: string;
   series: string;
-  category: string;
-  color: string;
-  texture: string;
-  surfaceType: string;
-  pattern: string;
-  finish: string;
-  variantName: string;
-  characteristics: string[];
-  images: {
-    label: string;
-    src: string;
-  }[];
+  shortDescription: string;
+  technicalHighlights: string[];
 };
 
 type LocaleContent = {
-  languageLabel: string;
   nav: { id: string; label: string }[];
   hero: {
-    titleLine2: string;
-    titleLine3: string;
-    description: string;
-    trust: string[];
-    explore: string;
-    requestInfo: string;
+    headline: string;
+    subheadline: string;
+    trustLine: string;
+    primaryCta: string;
+    secondaryCta: string;
   };
+  trustBar: string[];
   materialsSectionTitle: string;
   materialsSectionSubtitle: string;
-  clearFilters: string;
-  filterTitle: string;
-  variantsLabel: string;
-  resultsLabel: string;
-  noResults: string;
-  variantDetail: string;
-  characteristicsTitle: string;
-  ctas: {
-    sample: string;
-    info: string;
-    pricing: string;
+  materialPlaceholders: {
+    image: string;
+    colors: string;
+    price: string;
+    details: string;
   };
+  materials: MaterialCard[];
   applications: {
     title: string;
     intro: string;
-    items: string[];
+    items: { title: string; description: string }[];
   };
   about: {
     title: string;
@@ -80,6 +63,13 @@ type LocaleContent = {
     intro: string;
     items: { title: string; text: string }[];
   };
+  conversion: {
+    title: string;
+    text: string;
+    sample: string;
+    pricing: string;
+    technical: string;
+  };
   contact: {
     title: string;
     intro: string;
@@ -90,328 +80,10 @@ type LocaleContent = {
     positioning: string;
     rights: string;
   };
-  filters: { key: FilterKey; label: string; options: string[] }[];
-  series: string[];
-  materials: MaterialVariant[];
 };
 
 const contentByLang: Record<Lang, LocaleContent> = {
-  en: {
-    languageLabel: "EN",
-    nav: [
-      { id: "home", label: "Home" },
-      { id: "materials", label: "Materials" },
-      { id: "collections", label: "Collections" },
-      { id: "about", label: "About" },
-      { id: "contact", label: "Contact" },
-    ],
-    hero: {
-      titleLine2: "Premium Automotive & Upholstery Materials",
-      titleLine3: "Available from Stock. Delivered Across Europe.",
-      description:
-        "Based in Austria, Leder Stoffe supplies high-quality PU and PVC based synthetic materials for automotive, marine and upholstery applications — available from 1 meter with fast 2–4 day delivery across Europe.",
-      trust: ["Based in Austria", "Shipping across Europe", "Available from 1 meter", "2–4 day delivery"],
-      explore: "Explore Materials",
-      requestInfo: "Request Information",
-    },
-    materialsSectionTitle: "Series and Variants",
-    materialsSectionSubtitle: "Materials",
-    clearFilters: "Clear Filters",
-    filterTitle: "Filter Materials",
-    variantsLabel: "Variants",
-    resultsLabel: "results",
-    noResults: "No variants match this filter combination. Try clearing filters or selecting a different series.",
-    variantDetail: "Variant Detail",
-    characteristicsTitle: "Material Characteristics",
-    ctas: {
-      sample: "Request Sample",
-      info: "Request Information",
-      pricing: "Contact for Pricing",
-    },
-    applications: {
-      title: "Applications",
-      intro: "Materials supplied by Leder Stoffe are used in:",
-      items: [
-        "Passenger vehicle interiors",
-        "Commercial vehicles and trucks",
-        "Buses and fleet conversions",
-        "Marine and yacht interiors",
-        "Premium furniture and upholstery",
-      ],
-    },
-    about: {
-      title: "About Leder Stoffe",
-      p1: "Leder Stoffe is a specialized material distributor based in Zell am See, Austria, supplying automotive interior specialists, upholsterers, converters and trade partners across Europe.",
-      p2: "The portfolio includes a wide range of PU and PVC based synthetic materials in various surface structures, colors and technical configurations — selected for durability, surface consistency and professional processing.",
-      p3: "With stocked inventory and reliable logistics, Leder Stoffe offers flexible order quantities starting from 1 meter and delivery within 2–4 business days across Europe.",
-      download: "Download PDF Catalog",
-      chart: "View Color Chart Overview",
-      logistics: "Stocked inventory and fast delivery across Europe.",
-      base: "Based in Austria, serving trade partners internationally.",
-    },
-    portfolio: {
-      title: "Material Portfolio",
-      intro: "The product range includes:",
-      items: [
-        "PU-based automotive synthetic leather",
-        "PVC-based coated materials",
-        "Specialty surface finishes",
-        "Selected premium materials such as Alcantara®",
-      ],
-      details: "Detailed specifications, color variations and samples are available upon request.",
-      legal: "Alcantara® is a registered trademark of Alcantara S.p.A.",
-    },
-    technical: {
-      title: "Technical Performance",
-      text: "Materials are selected for professional interior applications and meet general automotive usage requirements. Full technical documentation and datasheets are available upon request.",
-    },
-    principles: {
-      title: "Selection Principles",
-      intro: "The Leder Stoffe portfolio is structured around four key criteria:",
-      items: [
-        { title: "Durability", text: "Selected for sustained interior use." },
-        { title: "Surface Precision", text: "Consistent grain structure and uniform roll quality." },
-        {
-          title: "Processing Compatibility",
-          text: "Suitable for industry-standard cutting, bonding and sewing.",
-        },
-        { title: "Professional Aesthetics", text: "Refined textures and color consistency." },
-      ],
-    },
-    contact: {
-      title: "Request Information",
-      intro: "For samples, pricing inquiries or technical documentation, please contact Leder Stoffe directly.",
-      shipping: "Shipping across Europe",
-      minOrder: "Orders available from 1 meter",
-    },
-    footer: {
-      positioning: "Austrian-based automotive and upholstery material distributor with stocked inventory and fast European delivery.",
-      rights: "All rights reserved.",
-    },
-    filters: [
-      { key: "color", label: "Color", options: ["Black", "Gray", "Others"] },
-      { key: "texture", label: "Texture", options: ["Fine Grain", "Structured Grain", "Suede Touch"] },
-      { key: "series", label: "Series", options: ["Black Series", "Stone Series", "Natural Series"] },
-      { key: "surfaceType", label: "Surface Type", options: ["Smooth", "Embossed", "Microfiber Style"] },
-      { key: "pattern", label: "Pattern", options: ["Plain", "Micro Grid", "Linear", "Cloud"] },
-      { key: "finish", label: "Finish", options: ["Matte", "Dynamic", "Soft Matte"] },
-    ],
-    series: ["Black Series", "Stone Series", "Natural Series"],
-    materials: [
-      {
-        id: "black-matte",
-        series: "Black Series",
-        category: "Smooth",
-        color: "Black",
-        texture: "Fine Grain",
-        surfaceType: "Smooth",
-        pattern: "Plain",
-        finish: "Matte",
-        variantName: "Black Matte",
-        characteristics: [
-          "Selected for professional interior projects",
-          "Consistent surface appearance across rolls",
-          "Balanced matte visual character",
-          "Suitable for cutting, bonding and sewing workflows",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1560787313-5dff3307e257?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1623577961071-58f4244be2cc?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-      {
-        id: "black-dynamic",
-        series: "Black Series",
-        category: "Dynamic",
-        color: "Black",
-        texture: "Structured Grain",
-        surfaceType: "Embossed",
-        pattern: "Micro Grid",
-        finish: "Dynamic",
-        variantName: "Black Dynamic",
-        characteristics: [
-          "Structured texture for differentiated visual depth",
-          "Surface selected for routine upholstery handling",
-          "Controlled finish for premium restrained aesthetics",
-          "Compatible with professional trimming processes",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1611485988300-b7530d4ecb36?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1505904267569-06f8ff95e3f6?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-      {
-        id: "black-suede",
-        series: "Black Series",
-        category: "Alcantara Style",
-        color: "Black",
-        texture: "Suede Touch",
-        surfaceType: "Microfiber Style",
-        pattern: "Plain",
-        finish: "Soft Matte",
-        variantName: "Black Suede Touch",
-        characteristics: [
-          "Soft-touch visual profile for premium programs",
-          "Even nap-like appearance under side lighting",
-          "Low-reflection finish suited to interior palettes",
-          "Selected for professional upholstery applications",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1617953141905-b27fb1b8be6a?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-      {
-        id: "stone-matte",
-        series: "Stone Series",
-        category: "Smooth",
-        color: "Gray",
-        texture: "Fine Grain",
-        surfaceType: "Smooth",
-        pattern: "Plain",
-        finish: "Matte",
-        variantName: "Stone Matte",
-        characteristics: [
-          "Neutral tone for broad project matching",
-          "Uniform grain for consistent visual results",
-          "Selected for sustained interior use",
-          "Appropriate for trim and panel applications",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1582582429416-92d7a2f4d4f2?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1579762593131-b8945254345b?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1516822003754-cca485356ecb?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-      {
-        id: "stone-dynamic",
-        series: "Stone Series",
-        category: "Dynamic",
-        color: "Gray",
-        texture: "Structured Grain",
-        surfaceType: "Embossed",
-        pattern: "Linear",
-        finish: "Dynamic",
-        variantName: "Stone Dynamic",
-        characteristics: [
-          "Directional pattern for modern interior layouts",
-          "Surface selected for routine professional processing",
-          "Balanced visual depth across light conditions",
-          "Supports coordinated color and finish programs",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1464219222984-216ebffaaf85?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-      {
-        id: "sand-soft",
-        series: "Natural Series",
-        category: "Alcantara Style",
-        color: "Others",
-        texture: "Suede Touch",
-        surfaceType: "Microfiber Style",
-        pattern: "Cloud",
-        finish: "Soft Matte",
-        variantName: "Sand Soft",
-        characteristics: [
-          "Warm tone for upholstery and trim projects",
-          "Refined texture with restrained reflection",
-          "Suitable for premium interior compositions",
-          "Selected for consistent processing behavior",
-        ],
-        images: [
-          {
-            label: "Macro texture detail",
-            src: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Side light texture",
-            src: "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Surface depth view",
-            src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=80",
-          },
-          {
-            label: "Additional angle",
-            src: "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=1600&q=80",
-          },
-        ],
-      },
-    ],
-  },
   de: {
-    languageLabel: "DE",
     nav: [
       { id: "home", label: "Start" },
       { id: "materials", label: "Materialien" },
@@ -419,45 +91,103 @@ const contentByLang: Record<Lang, LocaleContent> = {
       { id: "about", label: "Über uns" },
       { id: "contact", label: "Kontakt" },
     ],
-      hero: {
-        titleLine2: "Premium Automotive & Upholstery Materials",
-        titleLine3: "Stocked in Austria. Delivered Across Europe.",
-        description:
-          "Leder Stoffe mit Sitz in Österreich beliefert Automotive-Sattler, Innenausstatter und Handelspartner europaweit mit hochwertigen PU- und PVC-basierten Materialien – bereits ab 1 Meter und mit 2–4 Tagen Lieferzeit innerhalb Europas.",
-      trust: ["Standort Österreich", "Europaweiter Versand", "Ab 1 Meter bestellbar", "2–4 Tage Lieferzeit"],
-      explore: "Materialien ansehen",
-      requestInfo: "Information anfragen",
+    hero: {
+      headline: "High-Quality PU & PVC Automotive Materials",
+      subheadline: "For interior specialists, upholstery businesses, and vehicle converters across Europe.",
+      trustLine: "In-stock from 1 meter · 2–4 day delivery across Europe · Technical documentation available",
+      primaryCta: "Muster anfragen",
+      secondaryCta: "Materialien ansehen",
     },
+    trustBar: [
+      "Lagernde Materialien in Österreich",
+      "Europaweite Lieferung",
+      "B2B-Spezialist für Automotive-Innenräume",
+      "Flexible Bestellmengen ab 1 Meter",
+      "Technische Datenblätter verfügbar",
+    ],
     materialsSectionTitle: "Serien und Varianten",
     materialsSectionSubtitle: "Materialien",
-    clearFilters: "Filter zurücksetzen",
-    filterTitle: "Materialien filtern",
-    variantsLabel: "Varianten",
-    resultsLabel: "Ergebnisse",
-    noResults: "Keine Varianten für diese Filterkombination gefunden. Bitte Filter zurücksetzen oder Serie wechseln.",
-    variantDetail: "Variantenansicht",
-    characteristicsTitle: "Materialeigenschaften",
-    ctas: {
-      sample: "Muster anfragen",
-      info: "Information anfragen",
-      pricing: "Preis anfragen",
+    materialPlaceholders: {
+      image: "Produktbild (Platzhalter)",
+      colors: "Farbvarianten (Platzhalter)",
+      price: "Preisbereich (Platzhalter)",
+      details: "Details ansehen / Muster anfragen",
     },
+    materials: [
+      {
+        id: "black-matte",
+        name: "Schwarz Matt",
+        series: "Schwarz Serie",
+        shortDescription: "Ruhige matte Oberfläche für hochwertige Innenraumkonzepte in Automotive-Projekten.",
+        technicalHighlights: ["Stärke: 1.0-1.2 mm", "Abriebfestigkeit: 80k+ Martindale", "Rollenbreite: 140 cm"],
+      },
+      {
+        id: "black-dynamic",
+        name: "Schwarz Dynamic",
+        series: "Schwarz Serie",
+        shortDescription: "Strukturierte Narbung mit kontrollierter Tiefenwirkung für professionelle Verarbeitungsprozesse.",
+        technicalHighlights: ["Stärke: 1.1-1.3 mm", "Abriebfestigkeit: 100k+ Martindale", "Rollenbreite: 140 cm"],
+      },
+      {
+        id: "black-suede",
+        name: "Schwarz Velours",
+        series: "Schwarz Serie",
+        shortDescription: "Velours-ähnliche Haptik mit niedriger Reflexion für Premium-Interieurs.",
+        technicalHighlights: ["Stärke: 0.9-1.1 mm", "Abriebfestigkeit: 70k+ Martindale", "Rollenbreite: 145 cm"],
+      },
+      {
+        id: "stone-matte",
+        name: "Stone Matt",
+        series: "Stone Serie",
+        shortDescription: "Neutraler Farbton für konsistente Ergebnisse in Sitzen, Paneelen und Verkleidungen.",
+        technicalHighlights: ["Stärke: 1.0-1.2 mm", "Abriebfestigkeit: 80k+ Martindale", "Rollenbreite: 140 cm"],
+      },
+      {
+        id: "stone-dynamic",
+        name: "Stone Dynamic",
+        series: "Stone Serie",
+        shortDescription: "Lineare Struktur für moderne Innenraumlayouts und abgestimmte Materialprogramme.",
+        technicalHighlights: ["Stärke: 1.1-1.3 mm", "Abriebfestigkeit: 90k+ Martindale", "Rollenbreite: 140 cm"],
+      },
+      {
+        id: "sand-soft",
+        name: "Sand Soft",
+        series: "Natural Serie",
+        shortDescription: "Warme Tonalität und feine Oberflächenwirkung für exklusive Polsteranwendungen.",
+        technicalHighlights: ["Stärke: 0.9-1.1 mm", "Abriebfestigkeit: 60k+ Martindale", "Rollenbreite: 145 cm"],
+      },
+    ],
     applications: {
       title: "Anwendungen",
       intro: "Von Leder Stoffe gelieferte Materialien werden eingesetzt in:",
       items: [
-        "Pkw-Innenräumen",
-        "Nutzfahrzeugen und Lkw",
-        "Bussen und Flottenumbauten",
-        "Marine- und Yachtinterieurs",
-        "Hochwertigen Möbel- und Polsteranwendungen",
+        {
+          title: "Pkw-Innenräume",
+          description: "Strapazierfähige Materialien für Sitze, Armaturenbereiche und Türverkleidungen.",
+        },
+        {
+          title: "Nutzfahrzeuge und Lkw",
+          description: "Pflegeleichte Oberflächen für stark beanspruchte Fahrer- und Kabinenbereiche.",
+        },
+        {
+          title: "Busse und Flottenumbauten",
+          description: "Homogene Materiallösungen für langlebige, wiederholbare Ausbaukonzepte.",
+        },
+        {
+          title: "Marine- und Yachtinterieurs",
+          description: "Ausgewählte Materialien für hochwertige Innenausstattung in maritimen Projekten.",
+        },
+        {
+          title: "Möbel- und Polsteranwendungen",
+          description: "Präzise Oberflächen für professionelle Objektausstattung und Serienpolsterung.",
+        },
       ],
     },
     about: {
       title: "Über Leder Stoffe",
       p1: "Leder Stoffe ist ein spezialisierter Materialdistributor mit Sitz in Zell am See, Österreich, und beliefert Automotive-Innenraumspezialisten, Polsterbetriebe, Verarbeiter und Handelspartner in ganz Europa.",
-      p2: "Das Portfolio umfasst ein breites Spektrum an PU- und PVC-basierten synthetischen Materialien in unterschiedlichen Oberflächenstrukturen, Farben und technischen Ausführungen – ausgewählt nach Haltbarkeit, Oberflächenkonsistenz und professioneller Verarbeitbarkeit.",
-      p3: "Mit lagernder Ware und verlässlicher Logistik bietet Leder Stoffe flexible Bestellmengen ab 1 Meter sowie Lieferzeiten von 2–4 Werktagen innerhalb Europas.",
+      p2: "Das Portfolio umfasst ein breites Spektrum an PU- und PVC-basierten synthetischen Materialien in unterschiedlichen Oberflächenstrukturen, Farben und technischen Ausführungen - ausgewählt nach Haltbarkeit, Oberflächenkonsistenz und professioneller Verarbeitbarkeit.",
+      p3: "Mit lagernder Ware und verlässlicher Logistik bietet Leder Stoffe flexible Bestellmengen ab 1 Meter sowie Lieferzeiten von 2-4 Werktagen innerhalb Europas.",
       download: "PDF-Katalog herunterladen",
       chart: "Farbübersicht ansehen",
       logistics: "Lagerware und schnelle Lieferung in ganz Europa.",
@@ -477,7 +207,7 @@ const contentByLang: Record<Lang, LocaleContent> = {
     },
     technical: {
       title: "Technische Einordnung",
-      text: "Die Materialien werden für professionelle Innenraumanwendungen ausgewählt und erfüllen allgemeine Anforderungen im Automotive-Einsatz. Vollständige technische Dokumentationen und Datenblätter sind auf Anfrage verfügbar.",
+      text: "Die Materialien werden für professionelle Innenraumanwendungen ausgewählt. Vollständige technische Dokumentationen und Datenblätter sind auf Anfrage verfügbar.",
     },
     principles: {
       title: "Auswahlkriterien",
@@ -492,6 +222,13 @@ const contentByLang: Record<Lang, LocaleContent> = {
         { title: "Professionelle Ästhetik", text: "Präzise Texturen und konsistente Farbwiedergabe." },
       ],
     },
+    conversion: {
+      title: "Muster oder Preisinformationen anfragen",
+      text: "Kontaktieren Sie uns für Muster, Preise oder technische Dokumentation.",
+      sample: "Muster anfragen",
+      pricing: "Preis anfragen",
+      technical: "Technische Information anfragen",
+    },
     contact: {
       title: "Information anfragen",
       intro: "Für Muster, Preisanfragen oder technische Unterlagen kontaktieren Sie Leder Stoffe direkt.",
@@ -502,158 +239,165 @@ const contentByLang: Record<Lang, LocaleContent> = {
       positioning: "Österreichischer Distributor für Automotive- und Polstermaterialien mit Lagerware und schneller Europa-Lieferung.",
       rights: "Alle Rechte vorbehalten.",
     },
-    filters: [
-      { key: "color", label: "Farbe", options: ["Schwarz", "Grau", "Sonstige"] },
-      { key: "texture", label: "Textur", options: ["Feine Narbung", "Strukturierte Narbung", "Velours-Haptik"] },
-      { key: "series", label: "Serie", options: ["Schwarz Serie", "Stone Serie", "Natural Serie"] },
-      { key: "surfaceType", label: "Oberfläche", options: ["Glatt", "Geprägt", "Mikrofaser-Stil"] },
-      { key: "pattern", label: "Muster", options: ["Uni", "Micro Grid", "Linear", "Cloud"] },
-      { key: "finish", label: "Finish", options: ["Matt", "Dynamic", "Soft Matt"] },
+  },
+  en: {
+    nav: [
+      { id: "home", label: "Home" },
+      { id: "materials", label: "Materials" },
+      { id: "collections", label: "Applications" },
+      { id: "about", label: "About" },
+      { id: "contact", label: "Contact" },
     ],
-    series: ["Schwarz Serie", "Stone Serie", "Natural Serie"],
+    hero: {
+      headline: "High-Quality PU & PVC Automotive Materials",
+      subheadline: "For interior specialists, upholstery businesses, and vehicle converters across Europe.",
+      trustLine: "In-stock from 1 meter · 2–4 day delivery across Europe · Technical documentation available",
+      primaryCta: "Request Samples",
+      secondaryCta: "View Materials",
+    },
+    trustBar: [
+      "In-stock materials in Austria",
+      "Europe-wide delivery",
+      "B2B specialist for automotive interiors",
+      "Flexible order quantities from 1 meter",
+      "Technical data sheets available",
+    ],
+    materialsSectionTitle: "Series and Variants",
+    materialsSectionSubtitle: "Materials",
+    materialPlaceholders: {
+      image: "Product image placeholder",
+      colors: "Color variations placeholder",
+      price: "Price range placeholder",
+      details: "View Details / Request Sample",
+    },
     materials: [
       {
         id: "black-matte",
-        series: "Schwarz Serie",
-        category: "Glatt",
-        color: "Schwarz",
-        texture: "Feine Narbung",
-        surfaceType: "Glatt",
-        pattern: "Uni",
-        finish: "Matt",
-        variantName: "Schwarz Matt",
-        characteristics: [
-          "Ausgewählt für professionelle Innenraumprojekte",
-          "Konstantes Oberflächenbild über die gesamte Rolle",
-          "Ausgewogene matte Optik",
-          "Geeignet für Schneiden, Kleben und Nähen",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1560787313-5dff3307e257?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1623577961071-58f4244be2cc?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Black Matte",
+        series: "Black Series",
+        shortDescription: "Refined matte surface for premium interior concepts across automotive projects.",
+        technicalHighlights: ["Thickness: 1.0-1.2 mm", "Abrasion: 80k+ Martindale", "Roll width: 140 cm"],
       },
       {
         id: "black-dynamic",
-        series: "Schwarz Serie",
-        category: "Dynamic",
-        color: "Schwarz",
-        texture: "Strukturierte Narbung",
-        surfaceType: "Geprägt",
-        pattern: "Micro Grid",
-        finish: "Dynamic",
-        variantName: "Schwarz Dynamic",
-        characteristics: [
-          "Strukturierte Oberfläche für differenzierte Tiefenwirkung",
-          "Für routinierte Polsterverarbeitung ausgewählt",
-          "Kontrolliertes Finish mit zurückhaltender Premium-Wirkung",
-          "Kompatibel mit professionellen Trimprozessen",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1611485988300-b7530d4ecb36?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1505904267569-06f8ff95e3f6?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Black Dynamic",
+        series: "Black Series",
+        shortDescription: "Structured grain with controlled depth for professional trimming workflows.",
+        technicalHighlights: ["Thickness: 1.1-1.3 mm", "Abrasion: 100k+ Martindale", "Roll width: 140 cm"],
       },
       {
         id: "black-suede",
-        series: "Schwarz Serie",
-        category: "Alcantara Style",
-        color: "Schwarz",
-        texture: "Velours-Haptik",
-        surfaceType: "Mikrofaser-Stil",
-        pattern: "Uni",
-        finish: "Soft Matt",
-        variantName: "Schwarz Velours",
-        characteristics: [
-          "Weicher Look für hochwertige Programme",
-          "Gleichmäßige Wirkung bei seitlichem Licht",
-          "Niedrige Reflexion für ruhige Innenraumkonzepte",
-          "Ausgewählt für professionelle Polsteranwendungen",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1617953141905-b27fb1b8be6a?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Black Suede Touch",
+        series: "Black Series",
+        shortDescription: "Low-reflection suede-style finish for high-end interior compositions.",
+        technicalHighlights: ["Thickness: 0.9-1.1 mm", "Abrasion: 70k+ Martindale", "Roll width: 145 cm"],
       },
       {
         id: "stone-matte",
-        series: "Stone Serie",
-        category: "Glatt",
-        color: "Grau",
-        texture: "Feine Narbung",
-        surfaceType: "Glatt",
-        pattern: "Uni",
-        finish: "Matt",
-        variantName: "Stone Matt",
-        characteristics: [
-          "Neutraler Farbton für breite Projektanpassung",
-          "Einheitliche Narbung für konsistente Ergebnisse",
-          "Ausgewählt für dauerhafte Innenraumnutzung",
-          "Geeignet für Verkleidungs- und Paneelanwendungen",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1582582429416-92d7a2f4d4f2?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1579762593131-b8945254345b?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1516822003754-cca485356ecb?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Stone Matte",
+        series: "Stone Series",
+        shortDescription: "Neutral tone selected for consistent use in seats, panels, and trim surfaces.",
+        technicalHighlights: ["Thickness: 1.0-1.2 mm", "Abrasion: 80k+ Martindale", "Roll width: 140 cm"],
       },
       {
         id: "stone-dynamic",
-        series: "Stone Serie",
-        category: "Dynamic",
-        color: "Grau",
-        texture: "Strukturierte Narbung",
-        surfaceType: "Geprägt",
-        pattern: "Linear",
-        finish: "Dynamic",
-        variantName: "Stone Dynamic",
-        characteristics: [
-          "Gerichtete Struktur für moderne Innenraumkonzepte",
-          "Für tägliche professionelle Verarbeitung ausgewählt",
-          "Ausgewogene Tiefenwirkung bei wechselnden Lichtverhältnissen",
-          "Unterstützt abgestimmte Farb- und Finish-Programme",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1464219222984-216ebffaaf85?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Stone Dynamic",
+        series: "Stone Series",
+        shortDescription: "Linear texture for contemporary interior layouts and coordinated material programs.",
+        technicalHighlights: ["Thickness: 1.1-1.3 mm", "Abrasion: 90k+ Martindale", "Roll width: 140 cm"],
       },
       {
         id: "sand-soft",
-        series: "Natural Serie",
-        category: "Alcantara Style",
-        color: "Sonstige",
-        texture: "Velours-Haptik",
-        surfaceType: "Mikrofaser-Stil",
-        pattern: "Cloud",
-        finish: "Soft Matt",
-        variantName: "Sand Soft",
-        characteristics: [
-          "Warmer Ton für Polster- und Trimprojekte",
-          "Feine Textur mit zurückhaltender Reflexion",
-          "Geeignet für hochwertige Innenraumkompositionen",
-          "Ausgewählt für konstantes Verarbeitungsverhalten",
-        ],
-        images: [
-          { label: "Makro-Texturdetail", src: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Seitliches Lichtbild", src: "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Oberflächentiefe", src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Zusätzliche Ansicht", src: "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=1600&q=80" },
-        ],
+        name: "Sand Soft",
+        series: "Natural Series",
+        shortDescription: "Warm tone and soft finish designed for premium upholstery applications.",
+        technicalHighlights: ["Thickness: 0.9-1.1 mm", "Abrasion: 60k+ Martindale", "Roll width: 145 cm"],
       },
     ],
+    applications: {
+      title: "Applications",
+      intro: "Materials supplied by Leder Stoffe are used in:",
+      items: [
+        {
+          title: "Passenger Car Interiors",
+          description: "Durable materials for seats, dashboards, and door panels.",
+        },
+        {
+          title: "Commercial Vehicles and Trucks",
+          description: "Resilient surfaces for high-use cabins and driver environments.",
+        },
+        {
+          title: "Buses and Fleet Conversions",
+          description: "Consistent materials for repeatable interior retrofit programs.",
+        },
+        {
+          title: "Marine and Yacht Interiors",
+          description: "Selected finishes for premium marine interior fit-outs.",
+        },
+        {
+          title: "Furniture and Upholstery",
+          description: "Professional-grade surfaces for tailored upholstery and furniture projects.",
+        },
+      ],
+    },
+    about: {
+      title: "About Leder Stoffe",
+      p1: "Leder Stoffe is a specialized material distributor based in Zell am See, Austria, supplying automotive interior specialists, upholsterers, converters, and trade partners across Europe.",
+      p2: "The portfolio includes a wide range of PU and PVC based synthetic materials in various surface structures, colors, and technical configurations - selected for durability, surface consistency, and professional processing.",
+      p3: "With stocked inventory and reliable logistics, Leder Stoffe offers flexible order quantities starting from 1 meter and delivery within 2-4 business days across Europe.",
+      download: "Download PDF Catalog",
+      chart: "View Color Chart Overview",
+      logistics: "Stocked inventory and fast delivery across Europe.",
+      base: "Based in Austria, serving trade partners internationally.",
+    },
+    portfolio: {
+      title: "Material Portfolio",
+      intro: "The product range includes:",
+      items: [
+        "PU-based automotive synthetic leather",
+        "PVC-based coated materials",
+        "Specialty surface finishes",
+        "Selected premium materials such as Alcantara®",
+      ],
+      details: "Detailed specifications, color variations, and samples are available upon request.",
+      legal: "Alcantara® is a registered trademark of Alcantara S.p.A.",
+    },
+    technical: {
+      title: "Technical Performance",
+      text: "Materials are selected for professional interior applications. Full technical documentation and datasheets are available upon request.",
+    },
+    principles: {
+      title: "Selection Principles",
+      intro: "The Leder Stoffe portfolio is structured around four key criteria:",
+      items: [
+        { title: "Durability", text: "Selected for sustained interior use." },
+        { title: "Surface Precision", text: "Consistent grain structure and uniform roll quality." },
+        {
+          title: "Processing Compatibility",
+          text: "Suitable for industry-standard cutting, bonding, and sewing.",
+        },
+        { title: "Professional Aesthetics", text: "Refined textures and color consistency." },
+      ],
+    },
+    conversion: {
+      title: "Request Samples or Pricing Information",
+      text: "Contact us for samples, pricing, or technical documentation.",
+      sample: "Request Samples",
+      pricing: "Request Pricing",
+      technical: "Request Technical Information",
+    },
+    contact: {
+      title: "Request Information",
+      intro: "For samples, pricing inquiries, or technical documentation, please contact Leder Stoffe directly.",
+      shipping: "Shipping across Europe",
+      minOrder: "Orders available from 1 meter",
+    },
+    footer: {
+      positioning: "Austrian-based automotive and upholstery material distributor with stocked inventory and fast European delivery.",
+      rights: "All rights reserved.",
+    },
   },
   ru: {
-    languageLabel: "RU",
     nav: [
       { id: "home", label: "Главная" },
       { id: "materials", label: "Материалы" },
@@ -662,44 +406,102 @@ const contentByLang: Record<Lang, LocaleContent> = {
       { id: "contact", label: "Контакты" },
     ],
     hero: {
-      titleLine2: "Премиальные материалы для автомобильных и мебельных интерьеров",
-      titleLine3: "Со склада. Доставка по всей Европе.",
-      description:
-        "Компания Leder Stoffe, расположенная в Австрии, поставляет высококачественные материалы на основе PU и PVC для автомобильных, морских и мебельных интерьеров. Минимальный заказ — от 1 метра. Срок доставки по Европе — 2–4 рабочих дня.",
-      trust: ["Австрия", "Доставка по Европе", "От 1 метра", "2–4 дня"],
-      explore: "Смотреть материалы",
-      requestInfo: "Запросить информацию",
+      headline: "High-Quality PU & PVC Automotive Materials",
+      subheadline: "For interior specialists, upholstery businesses, and vehicle converters across Europe.",
+      trustLine: "In-stock from 1 meter · 2–4 day delivery across Europe · Technical documentation available",
+      primaryCta: "Запросить образцы",
+      secondaryCta: "Смотреть материалы",
     },
+    trustBar: [
+      "Материалы в наличии в Австрии",
+      "Доставка по всей Европе",
+      "B2B-специалист по автомобильным интерьерам",
+      "Гибкие заказы от 1 метра",
+      "Технические datasheets доступны",
+    ],
     materialsSectionTitle: "Серии и варианты",
     materialsSectionSubtitle: "Материалы",
-    clearFilters: "Сбросить фильтры",
-    filterTitle: "Фильтры материалов",
-    variantsLabel: "Варианты",
-    resultsLabel: "результатов",
-    noResults: "По этой комбинации фильтров варианты не найдены. Сбросьте фильтры или выберите другую серию.",
-    variantDetail: "Детали варианта",
-    characteristicsTitle: "Характеристики материала",
-    ctas: {
-      sample: "Запросить образец",
-      info: "Запросить информацию",
-      pricing: "Запросить цену",
+    materialPlaceholders: {
+      image: "Плейсхолдер изображения",
+      colors: "Плейсхолдер цветовых вариаций",
+      price: "Плейсхолдер ценового диапазона",
+      details: "Подробнее / Запросить образец",
     },
+    materials: [
+      {
+        id: "black-matte",
+        name: "Black Matte",
+        series: "Черная серия",
+        shortDescription: "Сдержанная матовая поверхность для премиальных автомобильных интерьеров.",
+        technicalHighlights: ["Толщина: 1.0-1.2 мм", "Износ: 80k+ Martindale", "Ширина рулона: 140 см"],
+      },
+      {
+        id: "black-dynamic",
+        name: "Black Dynamic",
+        series: "Черная серия",
+        shortDescription: "Структурированная фактура с контролируемой глубиной для профессиональной перетяжки.",
+        technicalHighlights: ["Толщина: 1.1-1.3 мм", "Износ: 100k+ Martindale", "Ширина рулона: 140 см"],
+      },
+      {
+        id: "black-suede",
+        name: "Black Suede Touch",
+        series: "Черная серия",
+        shortDescription: "Замшевая фактура с низким отражением для интерьерных решений премиум-класса.",
+        technicalHighlights: ["Толщина: 0.9-1.1 мм", "Износ: 70k+ Martindale", "Ширина рулона: 145 см"],
+      },
+      {
+        id: "stone-matte",
+        name: "Stone Matte",
+        series: "Серия Stone",
+        shortDescription: "Нейтральный оттенок для стабильного применения в сиденьях, панелях и вставках.",
+        technicalHighlights: ["Толщина: 1.0-1.2 мм", "Износ: 80k+ Martindale", "Ширина рулона: 140 см"],
+      },
+      {
+        id: "stone-dynamic",
+        name: "Stone Dynamic",
+        series: "Серия Stone",
+        shortDescription: "Линейная структура для современных интерьерных проектов и согласованных коллекций.",
+        technicalHighlights: ["Толщина: 1.1-1.3 мм", "Износ: 90k+ Martindale", "Ширина рулона: 140 см"],
+      },
+      {
+        id: "sand-soft",
+        name: "Sand Soft",
+        series: "Серия Natural",
+        shortDescription: "Теплый оттенок и мягкий визуальный характер для премиальной обивки.",
+        technicalHighlights: ["Толщина: 0.9-1.1 мм", "Износ: 60k+ Martindale", "Ширина рулона: 145 см"],
+      },
+    ],
     applications: {
       title: "Применение",
-      intro: "Материалы, поставляемые Leder Stoffe, используются в:",
+      intro: "Материалы Leder Stoffe применяются в:",
       items: [
-        "Интерьерах легковых автомобилей",
-        "Коммерческом транспорте и грузовиках",
-        "Автобусах и переоборудовании автопарков",
-        "Морских и яхтенных интерьерах",
-        "Премиальной мебели и обивке",
+        {
+          title: "Интерьеры легковых автомобилей",
+          description: "Износостойкие материалы для сидений, панели приборов и дверных карт.",
+        },
+        {
+          title: "Коммерческий транспорт и грузовики",
+          description: "Надежные поверхности для интенсивно используемых кабин и рабочих зон.",
+        },
+        {
+          title: "Автобусы и переоборудование автопарков",
+          description: "Стабильные материалы для повторяемых и долговечных интерьерных решений.",
+        },
+        {
+          title: "Морские и яхтенные интерьеры",
+          description: "Отобранные материалы для премиальных интерьерных проектов в marine-сегменте.",
+        },
+        {
+          title: "Мебель и обивка",
+          description: "Профессиональные поверхности для индивидуальных обивочных и мебельных задач.",
+        },
       ],
     },
     about: {
       title: "О Leder Stoffe",
-      p1: "Leder Stoffe — специализированный дистрибьютор материалов с офисом в Целль-ам-Зее, Австрия. Компания поставляет материалы для специалистов по автомобильным интерьерам, обивщиков, переработчиков и торговых партнёров по всей Европе.",
-      p2: "Портфель включает широкий выбор синтетических материалов на основе PU и PVC с различной структурой поверхности, цветами и техническими конфигурациями — отобранных по критериям износостойкости, стабильности поверхности и профессиональной обработки.",
-      p3: "Благодаря складским запасам и надежной логистике Leder Stoffe обеспечивает гибкие объемы поставки от 1 метра и доставку по Европе в течение 2–4 рабочих дней.",
+      p1: "Leder Stoffe - специализированный дистрибьютор материалов с офисом в Целль-ам-Зее, Австрия. Компания поставляет материалы для специалистов по автомобильным интерьерам, обивщиков, переработчиков и торговых партнёров по всей Европе.",
+      p2: "Портфель включает широкий выбор синтетических материалов на основе PU и PVC с различной структурой поверхности, цветами и техническими конфигурациями - отобранных по критериям износостойкости, стабильности поверхности и профессиональной обработки.",
+      p3: "Благодаря складским запасам и надежной логистике Leder Stoffe обеспечивает гибкие объемы поставки от 1 метра и доставку по Европе в течение 2-4 рабочих дней.",
       download: "Скачать PDF-каталог",
       chart: "Открыть карту цветов",
       logistics: "Складские запасы и быстрая доставка по Европе.",
@@ -719,7 +521,7 @@ const contentByLang: Record<Lang, LocaleContent> = {
     },
     technical: {
       title: "Технический уровень",
-      text: "Материалы отбираются для профессионального применения в интерьерных проектах и соответствуют общим требованиям автомобильной эксплуатации. Полная техническая документация и datasheets предоставляются по запросу.",
+      text: "Материалы отбираются для профессионального применения в интерьерных проектах. Полная техническая документация и datasheets предоставляются по запросу.",
     },
     principles: {
       title: "Критерии отбора",
@@ -734,6 +536,13 @@ const contentByLang: Record<Lang, LocaleContent> = {
         { title: "Профессиональная эстетика", text: "Выверенные текстуры и стабильная цветопередача." },
       ],
     },
+    conversion: {
+      title: "Запросить образцы или информацию по цене",
+      text: "Свяжитесь с нами для получения образцов, цен или технической документации.",
+      sample: "Запросить образцы",
+      pricing: "Запросить цену",
+      technical: "Запросить техническую информацию",
+    },
     contact: {
       title: "Запрос информации",
       intro: "Для образцов, запросов цен или технической документации свяжитесь с Leder Stoffe напрямую.",
@@ -744,155 +553,6 @@ const contentByLang: Record<Lang, LocaleContent> = {
       positioning: "Австрийский дистрибьютор материалов для автомобильной и мебельной обивки со складскими запасами и быстрой доставкой по Европе.",
       rights: "Все права защищены.",
     },
-    filters: [
-      { key: "color", label: "Цвет", options: ["Черный", "Серый", "Другие"] },
-      { key: "texture", label: "Текстура", options: ["Мелкое зерно", "Структурное зерно", "Замшевая фактура"] },
-      { key: "series", label: "Серия", options: ["Черная серия", "Серия Stone", "Серия Natural"] },
-      { key: "surfaceType", label: "Тип поверхности", options: ["Гладкая", "Тисненая", "Стиль микрофибры"] },
-      { key: "pattern", label: "Узор", options: ["Однотонный", "Micro Grid", "Linear", "Cloud"] },
-      { key: "finish", label: "Финиш", options: ["Матовый", "Dynamic", "Soft Matte"] },
-    ],
-    series: ["Черная серия", "Серия Stone", "Серия Natural"],
-    materials: [
-      {
-        id: "black-matte",
-        series: "Черная серия",
-        category: "Гладкая",
-        color: "Черный",
-        texture: "Мелкое зерно",
-        surfaceType: "Гладкая",
-        pattern: "Однотонный",
-        finish: "Матовый",
-        variantName: "Black Matte",
-        characteristics: [
-          "Отобран для профессиональных интерьерных проектов",
-          "Стабильный внешний вид поверхности по всей длине рулона",
-          "Сдержанный матовый визуальный характер",
-          "Подходит для резки, склеивания и пошива",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1560787313-5dff3307e257?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1623577961071-58f4244be2cc?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-      {
-        id: "black-dynamic",
-        series: "Черная серия",
-        category: "Dynamic",
-        color: "Черный",
-        texture: "Структурное зерно",
-        surfaceType: "Тисненая",
-        pattern: "Micro Grid",
-        finish: "Dynamic",
-        variantName: "Black Dynamic",
-        characteristics: [
-          "Структурная поверхность для выраженной глубины",
-          "Поверхность отобрана для регулярной профессиональной обработки",
-          "Контролируемый финиш со сдержанной премиальностью",
-          "Совместим с профессиональными процессами отделки",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1611485988300-b7530d4ecb36?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1505904267569-06f8ff95e3f6?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-      {
-        id: "black-suede",
-        series: "Черная серия",
-        category: "Alcantara Style",
-        color: "Черный",
-        texture: "Замшевая фактура",
-        surfaceType: "Стиль микрофибры",
-        pattern: "Однотонный",
-        finish: "Soft Matte",
-        variantName: "Black Suede Touch",
-        characteristics: [
-          "Мягкий визуальный профиль для премиальных проектов",
-          "Равномерный вид при боковом освещении",
-          "Низкое отражение для сбалансированной палитры",
-          "Отобран для профессиональных обивочных задач",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1617953141905-b27fb1b8be6a?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-      {
-        id: "stone-matte",
-        series: "Серия Stone",
-        category: "Гладкая",
-        color: "Серый",
-        texture: "Мелкое зерно",
-        surfaceType: "Гладкая",
-        pattern: "Однотонный",
-        finish: "Матовый",
-        variantName: "Stone Matte",
-        characteristics: [
-          "Нейтральный тон для разных проектных задач",
-          "Ровное зерно для стабильного визуального результата",
-          "Отобран для длительного использования в интерьере",
-          "Подходит для отделки панелей и элементов салона",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1582582429416-92d7a2f4d4f2?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1579762593131-b8945254345b?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1516822003754-cca485356ecb?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-      {
-        id: "stone-dynamic",
-        series: "Серия Stone",
-        category: "Dynamic",
-        color: "Серый",
-        texture: "Структурное зерно",
-        surfaceType: "Тисненая",
-        pattern: "Linear",
-        finish: "Dynamic",
-        variantName: "Stone Dynamic",
-        characteristics: [
-          "Направленный рисунок для современных интерьерных решений",
-          "Поверхность отобрана для ежедневной профессиональной обработки",
-          "Сбалансированная глубина фактуры при разном освещении",
-          "Поддерживает согласованные цветовые и финишные программы",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1464219222984-216ebffaaf85?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-      {
-        id: "sand-soft",
-        series: "Серия Natural",
-        category: "Alcantara Style",
-        color: "Другие",
-        texture: "Замшевая фактура",
-        surfaceType: "Стиль микрофибры",
-        pattern: "Cloud",
-        finish: "Soft Matte",
-        variantName: "Sand Soft",
-        characteristics: [
-          "Тёплый оттенок для обивки и отделки",
-          "Выверенная фактура со сдержанным отражением",
-          "Подходит для премиальных интерьерных композиций",
-          "Отобран для стабильного поведения в обработке",
-        ],
-        images: [
-          { label: "Макро-фактура", src: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Боковой свет", src: "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Глубина поверхности", src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=80" },
-          { label: "Дополнительный ракурс", src: "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=1600&q=80" },
-        ],
-      },
-    ],
   },
 };
 
@@ -903,19 +563,10 @@ const languages: { code: Lang; label: string }[] = [
 ];
 
 const companyAddress = ["Leder Stoffe", "Kitzsteinhornstraße 63", "5700 Zell am See", "Austria"];
+const trustIcons = [Package, Truck, MapPin, ArrowRight, FileText] as const;
 
 export default function CatalogPage({ lang }: { lang: Lang }) {
   const content = contentByLang[lang];
-
-  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-
-  const visibleMaterials = content.materials;
-
-  const selectedVariant = useMemo(() => {
-    if (!selectedVariantId) return visibleMaterials[0] ?? null;
-    return visibleMaterials.find((variant) => variant.id === selectedVariantId) ?? visibleMaterials[0] ?? null;
-  }, [selectedVariantId, visibleMaterials]);
 
   return (
     <main className="min-h-screen bg-[#111111] text-[#ECEAE4]">
@@ -939,9 +590,7 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
                 <span key={item.code} className="inline-flex items-center gap-2">
                   <Link
                     href={`/${item.code}`}
-                    className={`transition ${
-                      item.code === lang ? "text-[#C8A774]" : "text-white/70 hover:text-white"
-                    }`}
+                    className={`transition ${item.code === lang ? "text-[#C8A774]" : "text-white/70 hover:text-white"}`}
                   >
                     {item.label}
                   </Link>
@@ -953,137 +602,103 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-        <section id="home" className="relative overflow-hidden border-b border-white/10 bg-[#0D0D0D]">
-          <div className="relative aspect-[16/9] min-h-[56vh] w-full md:min-h-[68vh]">
-            <img
-              src="https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=2400&q=80"
-              alt="Luxury sports car interior"
-              className="h-full w-full object-cover [filter:saturate(0.85)_brightness(0.74)_contrast(1.08)_hue-rotate(8deg)]"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/38 to-black/14"
-              aria-hidden="true"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-[#111111]" aria-hidden="true" />
-            <div className="absolute inset-0 shadow-[inset_0_0_140px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <div
-              className="absolute inset-0 opacity-[0.10] mix-blend-soft-light"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0.35px, transparent 0.35px)",
-                backgroundSize: "3px 3px",
-              }}
-              aria-hidden="true"
-            />
-          </div>
-        </section>
+      <section id="home" className="relative overflow-hidden border-b border-white/10 bg-[#0D0D0D]">
+        <div className="relative aspect-[16/9] min-h-[60vh] w-full md:min-h-[72vh]">
+          <img
+            src="https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=2400&q=80"
+            alt="Luxury sports car interior"
+            className="h-full w-full object-cover [filter:saturate(0.85)_brightness(0.74)_contrast(1.08)_hue-rotate(8deg)]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/45 to-black/20" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#111111]" aria-hidden="true" />
+          <div className="absolute inset-0 shadow-[inset_0_0_140px_rgba(0,0,0,0.45)]" aria-hidden="true" />
 
-        <section id="materials" className="mx-auto max-w-7xl px-6 py-16">
-          <div className="mb-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.materialsSectionSubtitle}</p>
-            <h2 className="mt-2 text-3xl font-semibold">{content.materialsSectionTitle}</h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-            <div>
-              <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm text-white/70">{content.variantsLabel}</p>
-                <p className="text-sm text-white/60">
-                  {visibleMaterials.length} {content.resultsLabel}
-                </p>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {visibleMaterials.map((variant) => (
-                  <button
-                    key={variant.id}
-                    onClick={() => {
-                      setSelectedVariantId(variant.id);
-                      setActiveImageIndex(0);
-                    }}
-                    className={`overflow-hidden rounded-2xl border text-left transition ${
-                      selectedVariant?.id === variant.id
-                        ? "border-[#C8A774] bg-white/[0.05]"
-                        : "border-white/10 bg-white/[0.01] hover:border-white/30"
-                    }`}
+          <div className="absolute inset-0 flex items-end">
+            <div className="mx-auto w-full max-w-7xl px-6 pb-12 md:pb-16">
+              <div className="max-w-3xl space-y-5">
+                <h1 className="text-3xl font-semibold leading-tight text-white md:text-5xl">{content.hero.headline}</h1>
+                <p className="max-w-2xl text-base text-white/85 md:text-xl">{content.hero.subheadline}</p>
+                <p className="text-sm text-white/75 md:text-base">{content.hero.trustLine}</p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href="#contact"
+                    className="rounded-full bg-[#C8A774] px-5 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#d1b486]"
                   >
-                    <img
-                      src={variant.images[0]?.src}
-                      alt={`${variant.variantName} preview`}
-                      className="h-44 w-full object-cover"
-                    />
-                    <div className="space-y-1 p-4">
-                      <p className="text-base font-medium">{variant.variantName}</p>
-                      <p className="text-xs uppercase tracking-[0.18em] text-white/60">{variant.category}</p>
-                    </div>
-                  </button>
-                ))}
-              </div>
-              {visibleMaterials.length === 0 ? (
-                <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-white/70">
-                  {content.noResults}
-                </p>
-              ) : null}
-            </div>
-
-            <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
-              {selectedVariant ? (
-                <div className="space-y-5">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.variantDetail}</p>
-                    <h3 className="mt-2 text-2xl font-semibold">{selectedVariant.variantName}</h3>
-                    <p className="mt-1 text-sm text-white/70">{selectedVariant.series}</p>
-                  </div>
-
-                  <div>
-                    <img
-                      src={selectedVariant.images[activeImageIndex]?.src}
-                      alt={selectedVariant.images[activeImageIndex]?.label}
-                      className="h-56 w-full rounded-xl object-cover"
-                    />
-                    <div className="mt-3 grid grid-cols-2 gap-2">
-                      {selectedVariant.images.map((image, index) => (
-                        <button
-                          key={image.label}
-                          onClick={() => setActiveImageIndex(index)}
-                          className={`rounded-lg border p-2 text-left text-xs transition ${
-                            activeImageIndex === index
-                              ? "border-[#C8A774] bg-white/10"
-                              : "border-white/10 hover:border-white/35"
-                          }`}
-                        >
-                          {image.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="mb-2 text-sm font-medium">{content.characteristicsTitle}</p>
-                    <ul className="space-y-1.5 text-sm text-white/75">
-                      {selectedVariant.characteristics.map((item) => (
-                        <li key={item}>- {item}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    <button className="rounded-full bg-[#C8A774] px-4 py-2 text-sm font-medium text-[#111111]">
-                      {content.ctas.sample}
-                    </button>
-                    <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-                      {content.ctas.info}
-                    </button>
-                    <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-                      {content.ctas.pricing}
-                    </button>
-                  </div>
+                    {content.hero.primaryCta}
+                  </a>
+                  <a
+                    href="#materials"
+                    className="rounded-full border border-white/25 px-5 py-2.5 text-sm text-white/90 transition hover:border-white/50"
+                  >
+                    {content.hero.secondaryCta}
+                  </a>
                 </div>
-              ) : (
-                <p className="text-sm text-white/70">-</p>
-              )}
-            </aside>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-white/[0.03]">
+        <div className="mx-auto grid max-w-7xl gap-3 px-6 py-5 md:grid-cols-2 lg:grid-cols-5">
+          {content.trustBar.map((item, index) => {
+            const Icon = trustIcons[index] ?? FileText;
+            return (
+              <div key={item} className="flex items-start gap-2 rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-sm text-white/80">
+                <Icon size={15} className="mt-0.5 shrink-0 text-[#C8A774]" />
+                <span>{item}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="materials" className="mx-auto max-w-7xl px-6 py-16">
+        <div className="mb-8">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.materialsSectionSubtitle}</p>
+          <h2 className="mt-2 text-3xl font-semibold">{content.materialsSectionTitle}</h2>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {content.materials.map((material) => (
+            <article key={material.id} className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+              <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-white/20 bg-black/30 text-xs uppercase tracking-[0.16em] text-white/45">
+                {content.materialPlaceholders.image}
+              </div>
+
+              <div className="mt-4">
+                <p className="text-xs uppercase tracking-[0.18em] text-white/55">{material.series}</p>
+                <h3 className="mt-1 text-xl font-medium">{material.name}</h3>
+                <p className="mt-2 text-sm text-white/75">{material.shortDescription}</p>
+              </div>
+
+              <ul className="mt-4 space-y-1.5 text-sm text-white/80">
+                {material.technicalHighlights.slice(0, 3).map((highlight) => (
+                  <li key={highlight}>- {highlight}</li>
+                ))}
+              </ul>
+
+              <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-white/45">{content.materialPlaceholders.colors}</p>
+                <div className="mt-2 flex gap-2">
+                  <span className="h-5 w-5 rounded-full border border-white/20 bg-white/10" />
+                  <span className="h-5 w-5 rounded-full border border-white/20 bg-white/5" />
+                  <span className="h-5 w-5 rounded-full border border-white/20 bg-black/50" />
+                  <span className="h-5 w-5 rounded-full border border-white/20 bg-[#6a6a6a]" />
+                </div>
+              </div>
+
+              <div className="mt-3 rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-sm text-white/70">
+                {content.materialPlaceholders.price}
+              </div>
+
+              <button className="mt-4 w-full rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 transition hover:border-white/45">
+                {content.materialPlaceholders.details}
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section id="collections" className="border-y border-white/10 bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-6 py-14">
@@ -1091,8 +706,9 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
           <p className="mt-2 text-white/75">{content.applications.intro}</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {content.applications.items.map((application) => (
-              <div key={application} className="rounded-2xl border border-white/10 bg-black/20 p-5 text-sm text-white/80">
-                {application}
+              <div key={application.title} className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                <p className="text-sm font-medium text-white">{application.title}</p>
+                <p className="mt-2 text-sm text-white/75">{application.description}</p>
               </div>
             ))}
           </div>
@@ -1109,16 +725,10 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
           </div>
 
           <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-sm text-white/80">
-            <a
-              href="#"
-              className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 transition hover:border-white/35"
-            >
+            <a href="#" className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 transition hover:border-white/35">
               {content.about.download} <Download size={15} />
             </a>
-            <a
-              href="#materials"
-              className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 transition hover:border-white/35"
-            >
+            <a href="#materials" className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 transition hover:border-white/35">
               {content.about.chart} <ArrowRight size={15} />
             </a>
             <div className="flex items-start gap-2 rounded-lg border border-white/10 px-3 py-2">
@@ -1167,6 +777,26 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section className="border-y border-white/10 bg-black/30">
+        <div className="mx-auto max-w-7xl px-6 py-14">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.03] p-6 md:p-8">
+            <h3 className="text-3xl font-semibold">{content.conversion.title}</h3>
+            <p className="mt-3 max-w-3xl text-white/75">{content.conversion.text}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#contact" className="rounded-full bg-[#C8A774] px-4 py-2 text-sm font-medium text-[#111111]">
+                {content.conversion.sample}
+              </a>
+              <a href="#contact" className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90">
+                {content.conversion.pricing}
+              </a>
+              <a href="#contact" className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90">
+                {content.conversion.technical}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="bg-black/25">
         <div className="mx-auto max-w-7xl px-6 py-12">
           <h3 className="text-3xl font-semibold">{content.contact.title}</h3>
@@ -1184,25 +814,15 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
             <span className="rounded-full border border-white/20 px-3 py-1.5">{content.contact.shipping}</span>
             <span className="rounded-full border border-white/20 px-3 py-1.5">{content.contact.minOrder}</span>
           </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button className="rounded-full bg-[#C8A774] px-4 py-2 text-sm font-medium text-[#111111]">
-              {content.ctas.sample}
-            </button>
-            <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-              {content.ctas.info}
-            </button>
-            <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-              {content.ctas.pricing}
-            </button>
-          </div>
         </div>
       </section>
 
       <footer className="border-t border-white/10 bg-[#0C0C0C]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>Leder Stoffe — {content.footer.positioning}</p>
-          <p>© {new Date().getFullYear()} Leder Stoffe. {content.footer.rights}</p>
+          <p>Leder Stoffe - {content.footer.positioning}</p>
+          <p>
+            © {new Date().getFullYear()} Leder Stoffe. {content.footer.rights}
+          </p>
         </div>
       </footer>
     </main>
