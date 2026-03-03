@@ -91,13 +91,13 @@ const contentByLang: Record<Lang, LocaleContent> = {
       { id: "about", label: "Über uns" },
       { id: "contact", label: "Kontakt" },
     ],
-    hero: {
-      headline: "High-Quality PU & PVC Automotive Materials",
-      subheadline: "For interior specialists, upholstery businesses, and vehicle converters across Europe.",
-      trustLine: "In-stock from 1 meter · 2–4 day delivery across Europe · Technical documentation available",
-      primaryCta: "Muster anfragen",
-      secondaryCta: "Materialien ansehen",
-    },
+      hero: {
+        headline: "",
+        subheadline: "For interior specialists, upholstery businesses, and vehicle converters across Europe.",
+        trustLine: "In-stock from 1 meter · 2–4 day delivery across Europe",
+        primaryCta: "Muster anfragen",
+        secondaryCta: "Materialien ansehen",
+      },
     trustBar: [
       "Lagernde Materialien in Österreich",
       "Europaweite Lieferung",
