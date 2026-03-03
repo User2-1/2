@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Auron Materials | Synthetic Leather Catalog",
+  title: "Lederstoffe | Premium Automotive & Upholstery Materials",
   description:
-    "Structured synthetic leather catalog for B2B material sourcing, featuring series-based variants, neutral material characteristics, and sample request workflows.",
+    "Austrian-based distributor of PU and PVC based synthetic materials for automotive, marine and upholstery applications, available from stock with fast European delivery.",
 };
 
 export default function RootLayout({
