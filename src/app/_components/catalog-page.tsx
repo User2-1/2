@@ -993,40 +993,16 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-      <section id="home" className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(200,167,116,0.24),transparent_32%),radial-gradient(circle_at_85%_0%,rgba(255,255,255,0.08),transparent_28%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-20">
-            <div className="max-w-4xl">
-              <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">Leder Stoffe</h1>
-              <p className="mt-4 text-2xl font-medium leading-snug text-white/92 md:text-3xl">{content.hero.titleLine2}</p>
-              <p className="mt-2 text-base font-normal leading-relaxed text-white/70 md:text-lg">{content.hero.titleLine3}</p>
-            </div>
-          <p className="mt-6 max-w-3xl text-white/80">{content.hero.description}</p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-white/75">
-            {content.hero.trust.map((item) => (
-              <span key={item} className="rounded-full border border-white/20 px-3 py-1.5">
-                {item}
-              </span>
-            ))}
+        <section id="home" className="relative overflow-hidden border-b border-white/10">
+          <div className="relative aspect-[16/9] min-h-[56vh] w-full md:min-h-[68vh]">
+            <img
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=80"
+              alt="Luxury sports car interior"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
           </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#materials"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C8A774] px-5 py-2.5 text-sm font-medium text-[#111111] transition hover:opacity-90"
-            >
-              {content.hero.explore} <ArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium transition hover:border-white/45"
-            >
-              {content.hero.requestInfo}
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
 
       <section id="materials" className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
