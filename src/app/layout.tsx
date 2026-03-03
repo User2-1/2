@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Automotive Synthetic Leather | High-Performance Interior Materials",
+  title: "Auron Materials | Synthetic Leather Catalog",
   description:
-    "Premium automotive synthetic leather engineered for durability, precision and design flexibility. Available in multiple textures and colors for every vehicle class.",
+    "Structured synthetic leather catalog for B2B material sourcing, featuring series-based variants, neutral material characteristics, and sample request workflows.",
 };
 
 export default function RootLayout({
