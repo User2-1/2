@@ -672,7 +672,7 @@ export default function Home() {
 
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-sm text-white/80">
             <p className="font-medium text-white">Lederstoffe</p>
-            <p>Kitzsteinhornstrasse 63</p>
+            <p>Kitzsteinhornstraße 63</p>
             <p>5700 Zell am See</p>
             <p>Austria</p>
           </div>
