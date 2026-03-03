@@ -15,9 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lederstoffe | Premium Automotive & Upholstery Materials",
-  description:
-    "Austrian-based distributor of PU and PVC based synthetic materials for automotive, marine and upholstery applications, available from stock with fast European delivery.",
+  title: "Leder Stoffe",
+  description: "Premium automotive and upholstery material distributor based in Austria.",
 };
 
 export default function RootLayout({
@@ -26,10 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="de">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Script
           id="orchids-browser-logs"
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
