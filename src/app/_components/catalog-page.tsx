@@ -954,184 +954,137 @@ export default function CatalogPage({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-        <section id="home" className="relative overflow-hidden border-b border-white/10">
+        <section id="home" className="relative overflow-hidden border-b border-white/10 bg-[#0D0D0D]">
           <div className="relative aspect-[16/9] min-h-[56vh] w-full md:min-h-[68vh]">
             <img
-              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=80"
+              src="https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=2400&q=80"
               alt="Luxury sports car interior"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover [filter:saturate(0.85)_brightness(0.74)_contrast(1.08)_hue-rotate(8deg)]"
             />
-            <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/38 to-black/14"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-[#111111]" aria-hidden="true" />
+            <div className="absolute inset-0 shadow-[inset_0_0_140px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <div
+              className="absolute inset-0 opacity-[0.10] mix-blend-soft-light"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0.35px, transparent 0.35px)",
+                backgroundSize: "3px 3px",
+              }}
+              aria-hidden="true"
+            />
           </div>
         </section>
 
-      <section id="materials" className="mx-auto max-w-7xl px-6 py-16">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <section id="materials" className="mx-auto max-w-7xl px-6 py-16">
+          <div className="mb-8">
             <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.materialsSectionSubtitle}</p>
             <h2 className="mt-2 text-3xl font-semibold">{content.materialsSectionTitle}</h2>
           </div>
-          <button
-            onClick={clearFilters}
-            className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition hover:border-white/50 hover:text-white"
-          >
-            {content.clearFilters}
-          </button>
-        </div>
 
-        <div className="mb-8 flex flex-wrap gap-3">
-          {content.series.map((series) => (
-            <button
-              key={series}
-              onClick={() => {
-                setActiveSeries(series);
-                setSelectedVariantId(null);
-                setActiveImageIndex(0);
-              }}
-              className={`rounded-full px-4 py-2 text-sm transition ${
-                activeSeries === series
-                  ? "bg-[#C8A774] text-[#111111]"
-                  : "border border-white/20 text-white/85 hover:border-white/45"
-              }`}
-            >
-              {series}
-            </button>
-          ))}
-        </div>
-
-        <div className="mb-10 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
-          <div className="mb-4 flex items-center gap-2 text-sm text-white/70">
-            <Filter size={16} /> {content.filterTitle}
-          </div>
-          <div className="space-y-4">
-            {content.filters.map((definition) => (
-              <div key={definition.key}>
-                <p className="mb-2 text-sm text-white/70">{definition.label}</p>
-                <div className="flex flex-wrap gap-2">
-                  {definition.options.map((option) => {
-                    const isActive = activeFilters[definition.key] === option;
-                    return (
-                      <button
-                        key={option}
-                        onClick={() => setFilter(definition.key, option)}
-                        className={`rounded-full px-3 py-1.5 text-xs transition ${
-                          isActive
-                            ? "bg-white text-[#111111]"
-                            : "border border-white/20 text-white/80 hover:border-white/45"
-                        }`}
-                      >
-                        {option}
-                      </button>
-                    );
-                  })}
-                </div>
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <div className="mb-3 flex items-center justify-between">
+                <p className="text-sm text-white/70">{content.variantsLabel}</p>
+                <p className="text-sm text-white/60">
+                  {visibleMaterials.length} {content.resultsLabel}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm text-white/70">
-                {activeSeries} {content.variantsLabel}
-              </p>
-              <p className="text-sm text-white/60">
-                {filteredMaterials.length} {content.resultsLabel}
-              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {visibleMaterials.map((variant) => (
+                  <button
+                    key={variant.id}
+                    onClick={() => {
+                      setSelectedVariantId(variant.id);
+                      setActiveImageIndex(0);
+                    }}
+                    className={`overflow-hidden rounded-2xl border text-left transition ${
+                      selectedVariant?.id === variant.id
+                        ? "border-[#C8A774] bg-white/[0.05]"
+                        : "border-white/10 bg-white/[0.01] hover:border-white/30"
+                    }`}
+                  >
+                    <img
+                      src={variant.images[0]?.src}
+                      alt={`${variant.variantName} preview`}
+                      className="h-44 w-full object-cover"
+                    />
+                    <div className="space-y-1 p-4">
+                      <p className="text-base font-medium">{variant.variantName}</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-white/60">{variant.category}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+              {visibleMaterials.length === 0 ? (
+                <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-white/70">
+                  {content.noResults}
+                </p>
+              ) : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {filteredMaterials.map((variant) => (
-                <button
-                  key={variant.id}
-                  onClick={() => {
-                    setSelectedVariantId(variant.id);
-                    setActiveImageIndex(0);
-                  }}
-                  className={`overflow-hidden rounded-2xl border text-left transition ${
-                    selectedVariant?.id === variant.id
-                      ? "border-[#C8A774] bg-white/[0.05]"
-                      : "border-white/10 bg-white/[0.01] hover:border-white/30"
-                  }`}
-                >
-                  <img
-                    src={variant.images[0]?.src}
-                    alt={`${variant.variantName} preview`}
-                    className="h-44 w-full object-cover"
-                  />
-                  <div className="space-y-1 p-4">
-                    <p className="text-base font-medium">{variant.variantName}</p>
-                    <p className="text-xs uppercase tracking-[0.18em] text-white/60">{variant.category}</p>
+
+            <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
+              {selectedVariant ? (
+                <div className="space-y-5">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.variantDetail}</p>
+                    <h3 className="mt-2 text-2xl font-semibold">{selectedVariant.variantName}</h3>
+                    <p className="mt-1 text-sm text-white/70">{selectedVariant.series}</p>
                   </div>
-                </button>
-              ))}
-            </div>
-            {filteredMaterials.length === 0 ? (
-              <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-white/70">
-                {content.noResults}
-              </p>
-            ) : null}
-          </div>
 
-          <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
-            {selectedVariant ? (
-              <div className="space-y-5">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#C8A774]">{content.variantDetail}</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{selectedVariant.variantName}</h3>
-                  <p className="mt-1 text-sm text-white/70">{selectedVariant.series}</p>
-                </div>
+                  <div>
+                    <img
+                      src={selectedVariant.images[activeImageIndex]?.src}
+                      alt={selectedVariant.images[activeImageIndex]?.label}
+                      className="h-56 w-full rounded-xl object-cover"
+                    />
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {selectedVariant.images.map((image, index) => (
+                        <button
+                          key={image.label}
+                          onClick={() => setActiveImageIndex(index)}
+                          className={`rounded-lg border p-2 text-left text-xs transition ${
+                            activeImageIndex === index
+                              ? "border-[#C8A774] bg-white/10"
+                              : "border-white/10 hover:border-white/35"
+                          }`}
+                        >
+                          {image.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-                <div>
-                  <img
-                    src={selectedVariant.images[activeImageIndex]?.src}
-                    alt={selectedVariant.images[activeImageIndex]?.label}
-                    className="h-56 w-full rounded-xl object-cover"
-                  />
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    {selectedVariant.images.map((image, index) => (
-                      <button
-                        key={image.label}
-                        onClick={() => setActiveImageIndex(index)}
-                        className={`rounded-lg border p-2 text-left text-xs transition ${
-                          activeImageIndex === index
-                            ? "border-[#C8A774] bg-white/10"
-                            : "border-white/10 hover:border-white/35"
-                        }`}
-                      >
-                        {image.label}
-                      </button>
-                    ))}
+                  <div>
+                    <p className="mb-2 text-sm font-medium">{content.characteristicsTitle}</p>
+                    <ul className="space-y-1.5 text-sm text-white/75">
+                      {selectedVariant.characteristics.map((item) => (
+                        <li key={item}>- {item}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button className="rounded-full bg-[#C8A774] px-4 py-2 text-sm font-medium text-[#111111]">
+                      {content.ctas.sample}
+                    </button>
+                    <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
+                      {content.ctas.info}
+                    </button>
+                    <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
+                      {content.ctas.pricing}
+                    </button>
                   </div>
                 </div>
-
-                <div>
-                  <p className="mb-2 text-sm font-medium">{content.characteristicsTitle}</p>
-                  <ul className="space-y-1.5 text-sm text-white/75">
-                    {selectedVariant.characteristics.map((item) => (
-                      <li key={item}>- {item}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <button className="rounded-full bg-[#C8A774] px-4 py-2 text-sm font-medium text-[#111111]">
-                    {content.ctas.sample}
-                  </button>
-                  <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-                    {content.ctas.info}
-                  </button>
-                  <button className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/85">
-                    {content.ctas.pricing}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <p className="text-sm text-white/70">-</p>
-            )}
-          </aside>
-        </div>
-      </section>
+              ) : (
+                <p className="text-sm text-white/70">-</p>
+              )}
+            </aside>
+          </div>
+        </section>
 
       <section id="collections" className="border-y border-white/10 bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-6 py-14">
