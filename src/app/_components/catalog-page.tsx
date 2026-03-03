@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
 import { ArrowRight, Download, MapPin, Truck } from "lucide-react";
 
 export type Lang = "de" | "en" | "ru";
